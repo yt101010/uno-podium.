@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b51f2e">
+  <title>UNO PODIUM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">U</span><span>UNO <b>PODIUM</b></span></a>
+    <div class="top-actions"><span class="status-dot"></span><span id="connectionLabel">Çevrimdışı oyun hazır</span></div>
+  </header>
+
+  <main>
+    <section id="lobby" class="screen lobby-screen">
+      <div class="hero">
+        <div class="eyebrow">KARTLAR DAĞITILDI MI?</div>
+        <h1>Masaya otur.<br><span>Şansını konuştur.</span></h1>
+        <p>Arkadaşlarınla online oyna ya da bilgisayara karşı antrenman yap.</p>
+        <div class="lobby-card">
+          <label for="playerName">Oyuncu adın</label>
+          <input id="playerName" maxlength="16" placeholder="Örn. Kart Ustası" autocomplete="nickname">
+          <div class="lobby-actions">
+            <button id="createRoomBtn" class="btn btn-primary">Oda oluştur</button>
+            <button id="quickGameBtn" class="btn btn-yellow">Botlara karşı oyna</button>
+          </div>
+          <div class="join-row">
+            <input id="roomCodeInput" maxlength="5" placeholder="ODA KODU" autocomplete="off">
+            <button id="joinRoomBtn" class="btn btn-dark">Odaya katıl</button>
+          </div>
+          <p id="lobbyMessage" class="message" aria-live="polite">Online oyun için ücretsiz Supabase ayarlarını README dosyasından yap.</p>
+        </div>
+      </div>
+      <div class="howto">
+        <div><span class="how-icon red">↻</span><b>Renk veya sayı eşleştir</b><small>Ortadaki kartla aynı renk ya da sayıyı oyna.</small></div>
+        <div><span class="how-icon blue">+2</span><b>Rakiplerine sürpriz yap</b><small>Özel kartlarla oyunun akışını değiştir.</small></div>
+        <div><span class="how-icon yellow">UNO!</span><b>Son kartında UNO de</b><small>Elinde tek kart kalınca UNO düğmesine bas.</small></div>
+      </div>
+    </section>
+
+    <section id="game" class="screen game-screen hidden">
+      <div class="game-heading">
+        <div><div class="eyebrow">CANLI MASA</div><h2>Oyun alanı</h2></div>
+        <div class="room-tools"><span id="roomLabel" class="room-pill">BOT MAÇI</span><button id="copyRoomBtn" class="btn btn-small btn-dark hidden">Kodu kopyala</button><button id="leaveBtn" class="btn btn-small btn-outline">Masadan ayrıl</button></div>
+      </div>
+      <div id="table" class="table">
+        <div class="opponents" id="opponents"></div>
+        <div class="center-area">
+          <div class="draw-pile-wrap"><span class="pile-caption">ÇEK</span><button id="drawBtn" class="card card-back draw-pile" aria-label="Kart çek"><span>UNO</span></button></div>
+          <div class="discard-wrap"><span class="pile-caption">ORTADAKİ KART</span><div id="discardPile" class="discard-pile"></div></div>
+          <div class="direction-indicator" id="directionIndicator">↻</div>
+        </div>
+        <div class="table-footer"><span id="turnLabel">Sıra hazırlanıyor...</span><span id="deckCount">Deste: 0</span></div>
+      </div>
+      <div class="hand-panel">
+        <div class="hand-heading"><div><span class="eyebrow">SENİN ELİN</span><h3 id="handTitle">Kartların</h3></div><button id="unoBtn" class="btn btn-uno">UNO!</button></div>
+        <div id="myHand" class="hand"></div>
+      </div>
+      <div id="gameMessage" class="game-message" aria-live="polite">İyi eğlenceler!</div>
+    </section>
+  </main>
+
+  <div id="colorModal" class="modal hidden">
+    <div class="modal-card"><div class="eyebrow">RENK SEÇ</div><h2>Hangi renk devam etsin?</h2><div class="color-options">
+      <button data-color="red" class="color-choice red"></button><button data-color="blue" class="color-choice blue"></button><button data-color="green" class="color-choice green"></button><button data-color="yellow" class="color-choice yellow"></button>
+    </div></div>
+  </div>
+  <div id="resultModal" class="modal hidden">
+    <div class="modal-card result-card"><div class="trophy">🏆</div><div class="eyebrow">OYUN BİTTİ</div><h2 id="resultTitle">Kazanan belli!</h2><p id="resultText"></p><button id="newGameBtn" class="btn btn-primary">Yeni oyun</button><button id="resultLobbyBtn" class="btn btn-outline">Lobiye dön</button></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
